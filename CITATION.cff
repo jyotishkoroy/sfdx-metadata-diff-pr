@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "sfdx-metadata-diff-pr"
+type: software
+authors:
+  - family-names: Roy
+    given-names: Jyotishko
+    orcid: "https://orcid.org/0009-0000-2837-4731"
+repository-code: "https://github.com/<your-org>/sfdx-metadata-diff-pr"
+license: Apache-2.0
+abstract: "A Salesforce-native “Diff PR” for org metadata changes with root-cause hints (Setup Audit Trail correlation + deployment fingerprints)."
+keywords:
+  - Salesforce
+  - metadata
+  - diff
+  - audit
+  - DevOps
+date-released: "2026-03-05"

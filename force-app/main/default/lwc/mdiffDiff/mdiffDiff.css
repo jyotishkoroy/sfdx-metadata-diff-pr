@@ -1,0 +1,99 @@
+.mdiff-filelist {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    max-height: 70vh;
+    overflow: auto;
+    background: #fff;
+}
+
+.mdiff-filerow {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #f3f2f2;
+    background: transparent;
+    padding: 0.75rem;
+    cursor: pointer;
+}
+
+.mdiff-filerow:hover {
+    background: #f3f2f2;
+}
+
+.mdiff-filerow.selected {
+    background: #eef4ff;
+}
+
+.mdiff-filepath {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.8rem;
+}
+
+.mdiff-badges {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.mdiff-emptyimg {
+    max-width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e5e5;
+}
+
+.mdiff-panel {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.75rem;
+    background: #fff;
+    overflow: hidden;
+}
+
+.mdiff-panel-title {
+    padding: 0.75rem;
+    border-bottom: 1px solid #f3f2f2;
+    font-weight: 700;
+}
+
+.mdiff-diff {
+    max-height: 60vh;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.mdiff-diffline {
+    display: grid;
+    grid-template-columns: 3.5rem 3.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.1rem 0.75rem;
+    white-space: pre-wrap;
+}
+
+.mdiff-lineno {
+    text-align: right;
+    color: #6b6d70;
+}
+
+.mdiff-code {
+    white-space: pre;
+    overflow-wrap: anywhere;
+}
+
+.mdiff-add {
+    background: #e6ffed;
+}
+
+.mdiff-del {
+    background: #ffebe9;
+}
+
+.mdiff-auditrow {
+    border-top: 1px solid #f3f2f2;
+    padding: 0.5rem 0;
+}
+
+.mdiff-auditmeta {
+    font-weight: 600;
+}

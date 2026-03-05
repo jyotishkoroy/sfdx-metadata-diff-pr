@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>MDiff_AppTitle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App Title</shortDescription>
+        <value>Metadata Diff PR</value>
+    </labels>
+    <labels>
+        <fullName>MDiff_Credit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Credit line</shortDescription>
+        <value>Built by Jyotishko Roy (ORCID: https://orcid.org/0009-0000-2837-4731)</value>
+    </labels>
+    <labels>
+        <fullName>MDiff_SetupHint</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Setup hint</shortDescription>
+        <value>Configure tracking scope, retention, and scheduling. Changes apply to the next snapshot.</value>
+    </labels>
+</CustomLabels>

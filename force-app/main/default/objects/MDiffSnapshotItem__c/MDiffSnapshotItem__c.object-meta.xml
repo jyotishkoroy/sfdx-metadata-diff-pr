@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>MDiff Snapshot Item</label>
+    <pluralLabel>MDiff Snapshot Items</pluralLabel>
+    <nameField>
+        <label>Item Name</label>
+        <type>Text</type>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+
+    <fields>
+        <fullName>Snapshot__c</fullName>
+        <label>Snapshot</label>
+        <type>MasterDetail</type>
+        <referenceTo>MDiffSnapshot__c</referenceTo>
+        <relationshipLabel>Snapshot Items</relationshipLabel>
+        <relationshipName>SnapshotItems</relationshipName>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+    </fields>
+
+    <fields>
+        <fullName>ComponentType__c</fullName>
+        <label>Component Type</label>
+        <type>Text</type>
+        <length>80</length>
+    </fields>
+    <fields>
+        <fullName>ComponentName__c</fullName>
+        <label>Component Name</label>
+        <type>Text</type>
+        <length>255</length>
+    </fields>
+    <fields>
+        <fullName>ComponentKey__c</fullName>
+        <label>Component Key</label>
+        <type>Text</type>
+        <length>255</length>
+</fields>
+    <fields>
+        <fullName>DisplayPath__c</fullName>
+        <label>Display Path</label>
+        <type>Text</type>
+        <length>255</length>
+    </fields>
+    <fields>
+        <fullName>Hash__c</fullName>
+        <label>Hash</label>
+        <type>Text</type>
+        <length>64</length>
+    </fields>
+    <fields>
+        <fullName>Risk__c</fullName>
+        <label>Risk</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>LOW</fullName>
+                    <default>false</default>
+                    <label>Low</label>
+                </value>
+                <value>
+                    <fullName>MEDIUM</fullName>
+                    <default>true</default>
+                    <label>Medium</label>
+                </value>
+                <value>
+                    <fullName>HIGH</fullName>
+                    <default>false</default>
+                    <label>High</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Payload__c</fullName>
+        <label>Payload</label>
+        <type>LongTextArea</type>
+        <length>131072</length>
+        <visibleLines>8</visibleLines>
+    </fields>
+    <fields>
+        <fullName>PayloadTruncated__c</fullName>
+        <label>Payload Truncated</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>PayloadContentType__c</fullName>
+        <label>Payload Content Type</label>
+        <type>Text</type>
+        <length>60</length>
+    </fields>
+    <fields>
+        <fullName>ContentDocumentId__c</fullName>
+        <label>Content Document Id</label>
+        <type>Text</type>
+        <length>18</length>
+        <description>If a payload is stored as a File, this points to the ContentDocumentId.</description>
+    </fields>
+</CustomObject>

@@ -1,0 +1,55 @@
+<template>
+    <div class="mdiff-shell">
+        <header class="mdiff-header slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <img class="mdiff-logo" src={logoUrl} alt="Metadata Diff PR"/>
+                        <div class="slds-m-left_medium">
+                            <h1 class="slds-text-heading_medium">{title}</h1>
+                            <p class="slds-text-body_small slds-text-color_weak">{subtitle}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3 slds-text-align_right">
+                    <lightning-button variant="neutral" label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}></lightning-button>
+                </div>
+            </div>
+        </header>
+
+        <main class="slds-p-around_medium">
+            <template if:true={bootstrap}>
+                <lightning-tabset>
+                    <lightning-tab label="Diff PR">
+                        <c-mdiff-diff
+                            snapshots={bootstrap.snapshots}
+                            onneedsrefresh={handleRefresh}
+                            onoperation={handleOperation}>
+                        </c-mdiff-diff>
+                    </lightning-tab>
+
+                    <lightning-tab label="Settings">
+                        <c-mdiff-settings
+                            settings={bootstrap.settings}
+                            onsettingssaved={handleSettingsSaved}>
+                        </c-mdiff-settings>
+                    </lightning-tab>
+
+                    <lightning-tab label="About">
+                        <c-mdiff-about credit={bootstrap.credit}></c-mdiff-about>
+                    </lightning-tab>
+                </lightning-tabset>
+            </template>
+
+            <template if:false={bootstrap}>
+                <div class="slds-is-relative slds-p-vertical_xx-large">
+                    <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                </div>
+            </template>
+        </main>
+
+        <footer class="mdiff-footer slds-p-around_small slds-text-align_center slds-text-body_small slds-text-color_weak">
+            <span>{creditLine}</span>
+        </footer>
+    </div>
+</template>

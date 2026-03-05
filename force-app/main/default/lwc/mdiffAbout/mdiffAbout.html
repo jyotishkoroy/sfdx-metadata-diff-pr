@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="About">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_regular">
+                Metadata Diff PR captures lightweight org metadata fingerprints, renders a PR-style diff, and adds root-cause hints
+                by correlating changes with Setup Audit Trail activity.
+            </p>
+
+            <div class="slds-m-top_medium">
+                <p class="slds-text-title_caps">Credit</p>
+                <p class="slds-text-body_small">{credit}</p>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <p class="slds-text-title_caps">License</p>
+                <p class="slds-text-body_small">Apache-2.0 (see repository LICENSE and NOTICE).</p>
+            </div>
+
+            <div class="slds-m-top_medium">
+                <p class="slds-text-title_caps">Notes</p>
+                <ul class="slds-list_dotted slds-m-left_medium">
+                    <li>Setup Audit Trail access depends on org permissions.</li>
+                    <li>Payload storage is bounded; large payloads can optionally be stored as Files.</li>
+                    <li>Risk labels are heuristics and should be tuned to your governance model.</li>
+                </ul>
+            </div>
+        </div>
+    </lightning-card>
+</template>

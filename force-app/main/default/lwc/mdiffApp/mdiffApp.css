@@ -1,0 +1,22 @@
+.mdiff-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mdiff-header {
+    border-bottom: 1px solid #e5e5e5;
+    background: #ffffff;
+}
+
+.mdiff-logo {
+    width: 96px;
+    height: 24px;
+    display: block;
+}
+
+.mdiff-footer {
+    margin-top: auto;
+    border-top: 1px solid #e5e5e5;
+    background: #fafaf9;
+}

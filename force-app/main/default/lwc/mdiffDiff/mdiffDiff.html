@@ -1,0 +1,184 @@
+<template>
+    <lightning-card title="Diff PR">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12 slds-p-right_small">
+                    <lightning-combobox
+                        label="Base snapshot"
+                        value={baseSnapshotId}
+                        options={snapshotOptions}
+                        onchange={onBaseChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12 slds-p-right_small">
+                    <lightning-combobox
+                        label="Compare snapshot"
+                        value={compareSnapshotId}
+                        options={snapshotOptions}
+                        onchange={onCompareChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-12 slds-text-align_right">
+                    <lightning-button
+                        variant="brand"
+                        label="Take Snapshot"
+                        icon-name="utility:save"
+                        onclick={handleTakeSnapshot}
+                        disabled={busy}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:true={hasBothSnapshots}>
+                <div class="slds-m-top_medium slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3 slds-p-right_medium">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                            <lightning-input class="slds-col" type="search" label="Filter" value={filterText} onchange={onFilterChange}></lightning-input>
+                        </div>
+
+                        <template if:true={loadingDiff}>
+                            <div class="slds-is-relative slds-p-vertical_large">
+                                <lightning-spinner alternative-text="Loading diff"></lightning-spinner>
+                            </div>
+                        </template>
+
+                        <template if:false={loadingDiff}>
+                            <div class="mdiff-filelist">
+                                <template for:each={filteredChanges} for:item="c">
+                                    <button key={c.key} class={fileRowClass(c)} data-key={c.key} onclick={selectChange}>
+                                        <span class="mdiff-filepath">{c.displayPath}</span>
+                                        <span class="mdiff-badges">
+                                            <lightning-badge label={c.changeType}></lightning-badge>
+                                            <lightning-badge label={c.risk}></lightning-badge>
+                                        </span>
+                                    </button>
+                                </template>
+
+                                <template if:true={noResults}>
+                                    <p class="slds-text-body_small slds-text-color_weak slds-p-around_small">No matching files.</p>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                        <template if:true={selectedDetail}>
+                            <div class="mdiff-detail">
+                                <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_small">
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                                        <h2 class="slds-text-heading_small">{selectedDetail.summary.displayPath}</h2>
+                                        <p class="slds-text-body_small slds-text-color_weak">{selectedDetail.summary.type} • {selectedDetail.summary.changeType} • Risk {selectedDetail.summary.risk}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3 slds-text-align_right">
+                                        <template if:true={hasStoredFile}>
+                                            <lightning-button
+                                                variant="neutral"
+                                                label="Open stored payload"
+                                                icon-name="utility:open"
+                                                onclick={openStoredFile}>
+                                            </lightning-button>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <template if:true={loadingDetail}>
+                                    <div class="slds-is-relative slds-p-vertical_large">
+                                        <lightning-spinner alternative-text="Loading detail"></lightning-spinner>
+                                    </div>
+                                </template>
+
+                                <template if:false={loadingDetail}>
+                                    <div class="mdiff-panels slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3 slds-p-right_medium">
+                                            <div class="mdiff-panel">
+                                                <div class="mdiff-panel-title">Diff</div>
+                                                <template if:true={diffLines}>
+                                                    <div class="mdiff-diff">
+                                                        <template for:each={diffLines} for:item="l">
+                                                            <div key={l.id} class={l.cssClass}>
+                                                                <span class="mdiff-lineno">{l.beforeLine}</span>
+                                                                <span class="mdiff-lineno">{l.afterLine}</span>
+                                                                <span class="mdiff-code">{l.text}</span>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                                <template if:false={diffLines}>
+                                                    <p class="slds-text-body_small slds-text-color_weak slds-p-around_small">
+                                                        No payload available for a line diff. Hash-level change is still tracked.
+                                                    </p>
+                                                </template>
+                                            </div>
+                                        </div>
+
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                                            <div class="mdiff-panel">
+                                                <div class="mdiff-panel-title">Root-cause hints</div>
+
+                                                <template if:true={attributionNote}>
+                                                    <p class="slds-text-body_small slds-text-color_weak slds-p-around_small">{attributionNote}</p>
+                                                </template>
+
+                                                <template if:true={deploymentWindows}>
+                                                    <div class="slds-p-around_small">
+                                                        <p class="slds-text-title_caps slds-m-bottom_x-small">Deployment windows</p>
+                                                        <template for:each={deploymentWindows} for:item="w">
+                                                            <div key={w.start} class="mdiff-auditrow">
+                                                                <div class="mdiff-auditmeta">{w.label}</div>
+                                                                <div class="slds-text-body_small slds-text-color_weak">
+                                                                    <lightning-formatted-date-time value={w.start}></lightning-formatted-date-time>
+                                                                    —
+                                                                    <lightning-formatted-date-time value={w.end}></lightning-formatted-date-time>
+                                                                    • {w.eventCount} events
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+
+                                                <div class="slds-p-around_small">
+                                                    <p class="slds-text-title_caps slds-m-bottom_x-small">Matching audit events</p>
+                                                    <template if:true={auditMatches}>
+                                                        <template for:each={auditMatches} for:item="e">
+                                                            <div key={e.createdDate} class="mdiff-auditrow">
+                                                                <div class="mdiff-auditmeta">
+                                                                    <span class="slds-text-title">{e.action}</span>
+                                                                </div>
+                                                                <div class="slds-text-body_small slds-text-color_weak">
+                                                                    <lightning-formatted-date-time value={e.createdDate}></lightning-formatted-date-time>
+                                                                    • {e.createdBy}
+                                                                </div>
+                                                                <div class="slds-text-body_small">{e.display}</div>
+                                                            </div>
+                                                        </template>
+                                                    </template>
+                                                    <template if:false={auditMatches}>
+                                                        <p class="slds-text-body_small slds-text-color_weak">No obvious matching audit entries.</p>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:false={selectedDetail}>
+                            <div class="mdiff-empty slds-align_absolute-center">
+                                <img class="mdiff-emptyimg" src={emptyUrl} alt="Empty"/>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <template if:false={hasBothSnapshots}>
+                <div class="slds-m-top_medium slds-text-body_small slds-text-color_weak">
+                    Select two snapshots to render a PR-style diff.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

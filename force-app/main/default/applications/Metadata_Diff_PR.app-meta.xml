@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Metadata Diff PR</label>
+    <description>PR-style metadata diff with root-cause hints</description>
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <navType>Standard</navType>
+    <tabs>Metadata_Diff_PR</tabs>
+    <tabs>MDiffSnapshot__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>MDiff Settings</label>
+    <pluralLabel>MDiff Settings</pluralLabel>
+    <nameField>
+        <label>Setting Name</label>
+        <type>Text</type>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>Private</sharingModel>
+    <customSettingsType>List</customSettingsType>
+    <fields>
+        <fullName>RetentionDays__c</fullName>
+        <label>Retention Days</label>
+        <type>Number</type>
+        <precision>3</precision>
+        <scale>0</scale>
+        <defaultValue>30</defaultValue>
+    </fields>
+    <fields>
+        <fullName>EnableScheduled__c</fullName>
+        <label>Enable Scheduled Snapshots</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>CronExpression__c</fullName>
+        <label>Cron Expression</label>
+        <type>Text</type>
+        <length>120</length>
+        <description>CRON format used by System.schedule()</description>
+        <defaultValue>"0 15 2 * * ?"</defaultValue>
+    </fields>
+    <fields>
+        <fullName>TrackSchema__c</fullName>
+        <label>Track Schema</label>
+        <type>Checkbox</type>
+        <defaultValue>true</defaultValue>
+    </fields>
+    <fields>
+        <fullName>TrackApex__c</fullName>
+        <label>Track Apex</label>
+        <type>Checkbox</type>
+        <defaultValue>true</defaultValue>
+    </fields>
+    <fields>
+        <fullName>TrackVisualforce__c</fullName>
+        <label>Track Visualforce</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>TrackFlows__c</fullName>
+        <label>Track Flows</label>
+        <type>Checkbox</type>
+        <defaultValue>true</defaultValue>
+    </fields>
+    <fields>
+        <fullName>MaxPerFamily__c</fullName>
+        <label>Max Items Per Family</label>
+        <type>Number</type>
+        <precision>5</precision>
+        <scale>0</scale>
+        <defaultValue>2000</defaultValue>
+    </fields>
+    <fields>
+        <fullName>StoreLargePayloadsAsFiles__c</fullName>
+        <label>Store Large Payloads as Files</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>IncludeManagedPackages__c</fullName>
+        <label>Include Managed Packages</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>ApiVersion__c</fullName>
+        <label>API Version</label>
+        <type>Text</type>
+        <length>10</length>
+        <defaultValue>"60.0"</defaultValue>
+    </fields>
+</CustomObject>

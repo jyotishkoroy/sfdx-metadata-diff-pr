@@ -1,0 +1,19 @@
+{
+  "name": "sfdx-metadata-diff-pr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Salesforce-native \u201cDiff PR\u201d for org metadata changes with root-cause hints (Setup Audit Trail correlation + deployment fingerprints).",
+  "license": "Apache-2.0",
+  "author": "Jyotishko Roy (https://orcid.org/0009-0000-2837-4731)",
+  "scripts": {
+    "lint": "eslint \"force-app/main/default/lwc/**\"",
+    "test": "lwc-jest",
+    "test:watch": "lwc-jest --watch",
+    "test:debug": "lwc-jest --debug"
+  },
+  "devDependencies": {
+    "@salesforce/eslint-config-lwc": "^4.0.0",
+    "@salesforce/sfdx-lwc-jest": "^3.2.0",
+    "eslint": "^8.57.0"
+  }
+}
